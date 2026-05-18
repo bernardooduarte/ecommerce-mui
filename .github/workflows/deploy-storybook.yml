@@ -1,0 +1,21 @@
+name: Deploy Storybook to Vercel
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18
+      - run: npm ci
+      - run: npm run build-storybook
+      - name: Deploy Storybook to Vercel
+        run: npx vercel ./storybook-static --prod --token ${{ secrets.VERCEL_TOKEN }} --confirm --name ${{ secrets.VERCEL_PROJECT_NAME_STORYBOOK }} --scope ${{ secrets.VERCEL_ORG_ID }}
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}

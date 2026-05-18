@@ -9,7 +9,9 @@
     "lint": "eslint",
     "test": "jest",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "deploy:vercel:ecommerce": "npx vercel --prod --confirm --token $VERCEL_TOKEN --name \"$VERCEL_PROJECT_NAME_ECOMMERCE\" --scope \"$VERCEL_ORG_ID\"",
+    "deploy:vercel:storybook": "npm run build-storybook && npx vercel ./storybook-static --prod --confirm --token $VERCEL_TOKEN --name \"$VERCEL_PROJECT_NAME_STORYBOOK\" --scope \"$VERCEL_ORG_ID\""
   },
   "dependencies": {
     "@emotion/cache": "^11.14.0",
